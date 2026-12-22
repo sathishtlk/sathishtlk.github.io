@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INSAIRA | Virtual WhatsApp Bulk Campaign Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #07193f;
+      --navy-mid: #0c265e;
+      --blue-accent: #1d5bd6;
+      --blue-bright: #3b82f6;
+      --blue-soft: #eef4ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #dbe4f0;
+      --white: #ffffff;
+      --bg-light: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 25, 63, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-tagline {
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #60a5fa;
+    }
+
+    .btn-nav {
+      background: var(--blue-accent);
+      color: var(--white) !important;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: var(--blue-bright);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at 80% 30%, #123b8f 0%, var(--navy-dark) 60%);
+      color: var(--white);
+      padding: 5.5rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #bfdbfe;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .hero-portfolio {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--blue-accent);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-bright);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-logo-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .hero-logo-card p {
+      margin-top: 1.2rem;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .bg-light {
+      background-color: var(--bg-light);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-eyebrow {
+      color: var(--blue-accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Feature Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: 0 2px 10px rgba(7, 25, 63, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(7, 25, 63, 0.08);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--navy-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Capabilities Pills */
+    .capabilities-bar {
+      margin-top: 2.5rem;
+      background: var(--blue-soft);
+      border: 1px solid #d0e1ff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .capabilities-bar h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-dark);
+      margin-bottom: 0.9rem;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .pill {
+      background: var(--white);
+      border: 1px solid #cbd9f2;
+      color: var(--navy-mid);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(7, 25, 63, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--navy-dark);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fbff;
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    /* Two-column boxes */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .info-panel {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 4px 16px rgba(7, 25, 63, 0.04);
+    }
+
+    .info-panel h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-accent);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .stat-row {
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .note-box {
+      margin-top: 1.75rem;
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue-accent);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--navy-dark);
+    }
+
+    /* Conditions list */
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .condition-item {
+      display: flex;
+      gap: 0.9rem;
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      padding: 1.25rem;
+      border-radius: 12px;
+      align-items: flex-start;
+    }
+
+    .condition-dot {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* CTA / Footer */
+    .cta-section {
+      background: radial-gradient(circle at 50% 0%, #123b8f 0%, var(--navy-dark) 70%);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 1.5rem;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      font-weight: 800;
+      margin: 1.25rem 0 0.75rem;
+    }
+
+    .cta-section p {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 1.5rem 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-card span {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-card a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .contact-card a:hover {
+      color: #60a5fa;
+    }
+
+    footer {
+      background: #041029;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <!-- INSAIRA Infinity Loop Logo -->
+        <svg width="46" height="24" viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="INSAIRA Logo">
+          <defs>
+            <linearGradient id="insairaGrad" x1="0" y1="0" x2="120" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+          </defs>
+          <path d="M30 12C17.85 12 8 19.16 8 28C8 36.84 17.85 44 30 44C46 44 54 28 60 28C66 28 74 12 90 12C102.15 12 112 19.16 112 28C112 36.84 102.15 44 90 44C74 44 66 28 60 28C54 28 46 12 30 12Z"
+                stroke="url(#insairaGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">INSAIRA</span>
+          <span class="brand-tagline">Innovating Solutions. Empowering Growth.</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#features">Capabilities</a>
+        <a href="#plans">Campaign Types</a>
+        <a href="#premium">Premium Plan</a>
+        <a href="#terms">Schedule & Terms</a>
+        <a href="#contact" class="btn-nav">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">Smart Business Messaging</span>
+        <h1>Virtual WhatsApp Bulk Campaign Solutions</h1>
+        <p class="hero-subtitle">Send More. Reach More. Grow More.</p>
+        <p class="hero-portfolio">Product Portfolio | Standard, DP, Action Button &amp; Premium Plans</p>
+        <div class="hero-actions">
+          <a href="#plans" class="btn-primary">View Campaign Plans</a>
+          <a href="mailto:sathish@insaira.in?subject=Inquiry%20-%20Virtual%20WhatsApp%20Bulk%20Campaign" class="btn-secondary">Email sathish@insaira.in</a>
+        </div>
+      </div>
+      <div class="hero-logo-card">
+        <svg width="160" height="76" viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M30 12C17.85 12 8 19.16 8 28C8 36.84 17.85 44 30 44C46 44 54 28 60 28C66 28 74 12 90 12C102.15 12 112 19.16 112 28C112 36.84 102.15 44 90 44C74 44 66 28 60 28C54 28 46 12 30 12Z"
+                stroke="url(#insairaGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h3 style="font-size: 2rem; letter-spacing: 0.1em; margin-top: 0.75rem;">INSAIRA</h3>
+        <p>Dependable Solution &bull; Clean Results</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">One Platform. Multiple Options.</div>
+        <h2>Reach Customers with Business Messaging</h2>
+        <p>A virtual-number-based bulk WhatsApp campaign solution for business communication, marketing outreach, and trackable delivery.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </div>
+          <h3>Rich Media Support</h3>
+          <p>Send text, images, PDFs, and videos to make every message clear and engaging.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </div>
+          <h3>Customised Content</h3>
+          <p>Create marketing campaigns with tailored images and messaging for your audience.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+          </div>
+          <h3>Action Buttons</h3>
+          <p>Use <strong>Visit Now</strong> and <strong>Call Now</strong> action buttons to drive direct customer response.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <h3>Delivery Reports</h3>
+          <p>Track delivered and failed messages clearly through campaign outcome reports.</p>
+        </div>
+      </div>
+
+      <div class="capabilities-bar">
+        <h4>Campaign Capabilities</h4>
+        <div class="pill-group">
+          <span class="pill">Virtual Number Campaigns</span>
+          <span class="pill">Bulk Message Distribution</span>
+          <span class="pill">Media-Enabled Messaging</span>
+          <span class="pill">Campaign Reporting</span>
+          <span class="pill">Interactive Customer Actions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campaign Types & Limits -->
+  <section id="plans" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Product Comparison</div>
+        <h2>Campaign Types &amp; Message Limits</h2>
+        <p>Choose the right Virtual WhatsApp campaign format for your message size, media requirements, and audience volume.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Normal WhatsApp</th>
+              <th>DP WhatsApp</th>
+              <th>Action Button WhatsApp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Images</td>
+              <td>Up to 4 images</td>
+              <td>1 image (1 MB)</td>
+              <td>1 image (1 MB)</td>
+            </tr>
+            <tr>
+              <td>PDF</td>
+              <td>1 PDF</td>
+              <td>1 PDF (1 MB)</td>
+              <td>1 PDF (3 MB)</td>
+            </tr>
+            <tr>
+              <td>Video</td>
+              <td>1 video</td>
+              <td>1 video (3 MB)</td>
+              <td>1 video (5 MB)</td>
+            </tr>
+            <tr>
+              <td>Text limit</td>
+              <td>Up to 1,500 chars</td>
+              <td>Up to 1,500 chars</td>
+              <td>Up to 550 chars</td>
+            </tr>
+            <tr>
+              <td>Min. campaign</td>
+              <td>500 numbers</td>
+              <td>25K numbers</td>
+              <td>500 numbers</td>
+            </tr>
+            <tr>
+              <td>Delivery time</td>
+              <td>Within 10 mins</td>
+              <td>Within 10 mins</td>
+              <td>Not specified</td>
+            </tr>
+            <tr>
+              <td>Delivery report</td>
+              <td>Available</td>
+              <td>Available</td>
+              <td>Available</td>
+            </tr>
+            <tr>
+              <td>Non-WhatsApp refund</td>
+              <td>After 24 hrs</td>
+              <td>After 24 hrs</td>
+              <td>After 24 hrs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Campaigns -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Higher Engagement</div>
+        <h2>Engage Customers with Interactive Campaigns</h2>
+        <p>Add clear next steps to your WhatsApp marketing messages to convert attention into action.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>VISIT NOW</h3>
+          <p>Direct recipients to a website or landing page.</p>
+        </div>
+        <div class="card">
+          <h3>CALL NOW</h3>
+          <p>Make it easier for recipients to contact your business directly.</p>
+        </div>
+        <div class="card">
+          <h3>CUSTOMISED CONTENT</h3>
+          <p>Use tailored images and marketing content aligned with your brand.</p>
+        </div>
+        <div class="card">
+          <h3>DELIVERY REPORTS</h3>
+          <p>Review delivered and failed message outcomes after each campaign.</p>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>Note:</strong> Campaign delivery is subject to recipient number validity, WhatsApp status, and applicable platform policies.
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Plan -->
+  <section id="premium" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">High-Volume Scale</div>
+        <h2>Virtual WhatsApp Premium Plan</h2>
+        <p>Designed for high-volume business messaging and extended 24/7 campaign availability.</p>
+      </div>
+
+      <div class="table-wrap" style="max-width: 820px; margin: 0 auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 40%;">Specification</th>
+              <th>Premium Plan Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Random numbers</td>
+              <td>Supported</td>
+            </tr>
+            <tr>
+              <td>Text limit</td>
+              <td>1,500 characters</td>
+            </tr>
+            <tr>
+              <td>Media</td>
+              <td>Up to 10 MB each (2 media)</td>
+            </tr>
+            <tr>
+              <td>Min / Max campaign</td>
+              <td>2,500 to 1,00,00,000 numbers (1 crore)</td>
+            </tr>
+            <tr>
+              <td>Schedule</td>
+              <td>All days, 24/7 availability</td>
+            </tr>
+            <tr>
+              <td>Message &amp; Report delivery</td>
+              <td>Generally 1 hour (97–98% accuracy)</td>
+            </tr>
+            <tr>
+              <td>Credit refund</td>
+              <td>Undelivered messages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule & Terms -->
+  <section id="terms">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Operations &amp; Billing</div>
+        <h2>Campaign Schedule &amp; Credit Purchase Terms</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-panel">
+          <h3>Standard Campaign Schedule</h3>
+          <div class="stat-row">
+            <div class="stat-label">Monday – Saturday</div>
+            <div class="stat-value">9:30 AM – 6:00 PM</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Sunday</div>
+            <div class="stat-value">9:30 AM – 12:00 PM</div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Credit Purchase Terms</h3>
+          <div class="stat-row">
+            <div class="stat-label">First Purchase</div>
+            <div class="stat-value">Min. ₹2,00,000</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Second Purchase onwards</div>
+            <div class="stat-value">Min. ₹1,00,000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>Note:</strong> Premium Plan messaging is available 24/7. Standard schedule applies to standard campaigns.
+      </div>
+    </div>
+  </section>
+
+  <!-- Reporting & Conditions -->
+  <section class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Transparency &amp; Compliance</div>
+        <h2>Reporting, Delivery &amp; Campaign Conditions</h2>
+      </div>
+
+      <div class="conditions-grid">
+        <div class="condition-item">
+          <div class="condition-dot">1</div>
+          <p>Reports include delivered and failed message outcomes.</p>
+        </div>
+        <div class="condition-item">
+          <div class="condition-dot">2</div>
+          <p>Standard campaign non-WhatsApp delivery refunds after 24 hours of completion.</p>
+        </div>
+        <div class="condition-item">
+          <div class="condition-dot">3</div>
+          <p>Premium Plan credit refund applies for undelivered messages.</p>
+        </div>
+        <div class="condition-item">
+          <div class="condition-dot">4</div>
+          <p>Delivery depends on recipient WhatsApp status, validity, and platform rules.</p>
+        </div>
+        <div class="condition-item">
+          <div class="condition-dot">5</div>
+          <p>All campaigns must comply with WhatsApp Business Policy.</p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        Delivery percentages and timings are indicative product specifications.
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" class="cta-section">
+    <div class="container">
+      <svg width="110" height="52" viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 12C17.85 12 8 19.16 8 28C8 36.84 17.85 44 30 44C46 44 54 28 60 28C66 28 74 12 90 12C102.15 12 112 19.16 112 28C112 36.84 102.15 44 90 44C74 44 66 28 60 28C54 28 46 12 30 12Z"
+              stroke="url(#insairaGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <h2>Let’s grow your business reach.</h2>
+      <p>Virtual WhatsApp Campaign Solutions &bull; Send More. Reach More. Grow More.</p>
+      <div class="contact-card">
+        <span>Contact Insaira</span>
+        <a href="mailto:sathish@insaira.in">sathish@insaira.in</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 INSAIRA | Smart Business Messaging &bull; Innovating Solutions. Empowering Growth.
+  </footer>
+
+</body>
+</html>
